@@ -2,7 +2,7 @@
 
 Personal portfolio of Ujjwal Jindal, built with Astro and deployed on GitHub Pages.
 
-- **Live:** https://jindalujjwal0720.github.io/my-new-portfolio/
+- **Live:** https://ujindal.in
 - **Repo:** https://github.com/jindalujjwal0720/my-new-portfolio
 
 ## Run locally
@@ -21,10 +21,3 @@ npm run dev
 ## Publish updates
 
 Push to `main` and `.github/workflows/deploy.yml` builds and deploys automatically. It also rebuilds daily at `06:00 UTC` so new Medium articles appear without touching code.
-
-## Attaching `ujindal.in` later
-
-1. Add `ujindal.in` into `public/CNAME`.
-2. In `astro.config.mjs`, set `site: 'https://ujindal.in'` and remove `base` (or set `base: '/'`).
-3. In `src/data/site.ts`, set `domain: 'https://ujindal.in'`.
-4. Push to `main` and point DNS to GitHub Pages.
