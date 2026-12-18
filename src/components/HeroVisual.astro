@@ -1,5 +1,6 @@
 ---
 import { site } from '../data/site';
+import { withBase } from '../lib/url';
 
 interface Props {
   variant?: 'desktop' | 'mobile';
@@ -11,11 +12,11 @@ const { variant = 'desktop' } = Astro.props;
 {variant === 'desktop' ? (
   <aside class="home-visual">
     <div class="home-painting" role="img" aria-label={site.heroAlt}>
-      <img src={site.heroImage} alt={site.heroAlt} loading="eager" decoding="async" />
+      <img src={withBase(site.heroImage)} alt={site.heroAlt} loading="eager" decoding="async" />
     </div>
   </aside>
 ) : (
   <div class="home-visual-mobile">
-    <img src={site.heroImage} alt={site.heroAlt} loading="lazy" decoding="async" />
+    <img src={withBase(site.heroImage)} alt={site.heroAlt} loading="lazy" decoding="async" />
   </div>
 )}

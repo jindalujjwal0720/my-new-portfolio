@@ -1,7 +1,7 @@
 export const site = {
   name: 'Ujjwal Jindal',
   handle: 'jindalujjwal0720',
-  domain: 'https://jindalujjwal0720.github.io',
+  domain: 'https://jindalujjwal0720.github.io/my-new-portfolio',
   title: 'Ujjwal Jindal',
   description: 'Engineer at Salesforce. Building AI for India and the world.',
   avatar: '/images/ujjwal.jpg',

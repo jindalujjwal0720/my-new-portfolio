@@ -7,6 +7,7 @@ import BlogsList from '../components/BlogsList.astro';
 import HeroVisual from '../components/HeroVisual.astro';
 import { getMediumBlogs } from '../lib/medium';
 import { site } from '../data/site';
+import { withBase } from '../lib/url';
 
 const notes = (await getCollection('notes', ({ data }) => !data.draft))
   .sort((a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title))
@@ -29,8 +30,8 @@ const blogs = await getMediumBlogs();
       </h1>
 
       <BioSection
-        salesforceHref={hasNote('salesforce') ? '/salesforce' : undefined}
-        aiHref={hasNote('ai') ? '/ai' : undefined}
+        salesforceHref={hasNote('salesforce') ? withBase('/salesforce') : undefined}
+        aiHref={hasNote('ai') ? withBase('/ai') : undefined}
       />
 
       <div class="writing-index">

@@ -1,4 +1,6 @@
 ---
+import { withBase } from '../lib/url';
+
 interface TimelineItem {
   role: string;
   meta: string;
@@ -29,7 +31,7 @@ const steps: TimelineItem[] = [
 <section class="sf-timeline" aria-label="Salesforce timeline">
   <div class="sf-brand">
     <img
-      src="/images/salesforce.png"
+      src={withBase('/images/salesforce.png')}
       alt="Salesforce"
       class="sf-logo"
       width="40"

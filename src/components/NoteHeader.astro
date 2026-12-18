@@ -1,5 +1,6 @@
 ---
 import { site } from '../data/site';
+import { withBase } from '../lib/url';
 
 interface Props {
   title: string;
@@ -10,14 +11,14 @@ const { title, updated } = Astro.props;
 ---
 
 <h1 class="content-title">{title}</h1>
-<a class="article-meta" href="/">
+<a class="article-meta" href={withBase('/')}>
   <img
     alt=""
     width="20"
     height="20"
     decoding="async"
     class="article-meta-avatar"
-    src={site.avatar}
+    src={withBase(site.avatar)}
   />
   <span class="article-meta-details">
     <span class="article-meta-name">{site.name}</span>
