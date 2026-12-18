@@ -1,0 +1,15 @@
+{
+  "name": "ujindal-portfolio",
+  "version": "1.0.0",
+  "description": "Personal portfolio of Ujjwal Jindal (ujindal.in)",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "sync:medium": "node scripts/sync-medium.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.5.2"
+  }
+}

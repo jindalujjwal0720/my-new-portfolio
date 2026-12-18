@@ -1,0 +1,31 @@
+---
+import { site } from '../data/site';
+
+interface Props {
+  title: string;
+  updated?: string;
+}
+
+const { title, updated } = Astro.props;
+---
+
+<h1 class="content-title">{title}</h1>
+<a class="article-meta" href="/">
+  <img
+    alt=""
+    width="20"
+    height="20"
+    decoding="async"
+    class="article-meta-avatar"
+    src={site.avatar}
+  />
+  <span class="article-meta-details">
+    <span class="article-meta-name">{site.name}</span>
+    {updated && (
+      <>
+        <span class="article-meta-sep" aria-hidden="true">·</span>
+        <span class="article-meta-date">{updated}</span>
+      </>
+    )}
+  </span>
+</a>

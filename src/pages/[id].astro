@@ -1,0 +1,55 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import NoteHeader from '../components/NoteHeader.astro';
+import SalesforceTimeline from '../components/SalesforceTimeline.astro';
+
+export async function getStaticPaths() {
+  const notes = await getCollection('notes', ({ data }) => !data.draft);
+
+  return notes.map((note) => ({
+    params: { id: note.id },
+    props: { note },
+  }));
+}
+
+function enhanceNoteHtml(html: string, noteId: string): string {
+  // 1. Open all external http(s) links in a new tab
+  let out = html.replace(/<a\s+([^>]*href="https?:\/\/[^"]+"[^>]*)>/gi, (match, attrs) => {
+    if (/href="https:\/\/ujindal\.in/i.test(attrs)) return match;
+    if (/target=/i.test(attrs)) return match;
+    return `<a ${attrs} target="_blank" rel="noopener noreferrer">`;
+  });
+
+  // 2. Link first text mention of company/school to their official website
+  const orgs = [
+    ...(noteId !== 'salesforce'
+      ? [{ re: /(<[^>]+>)|\b(Salesforce)\b/, href: 'https://www.salesforce.com/' }]
+      : []),
+    { re: /(<[^>]+>)|(IIT \(ISM\) Dhanbad)/, href: 'https://www.iitism.ac.in/' },
+  ];
+
+  for (const org of orgs) {
+    let replaced = false;
+    out = out.replace(new RegExp(org.re.source, 'g'), (full, tag, text) => {
+      if (tag || replaced || !text) return full;
+      replaced = true;
+      return `<a href="${org.href}" target="_blank" rel="noopener noreferrer">${text}</a>`;
+    });
+  }
+
+  return out;
+}
+
+const { note } = Astro.props;
+const renderedHtml = note.rendered?.html ? enhanceNoteHtml(note.rendered.html, note.id) : null;
+const { Content } = renderedHtml ? { Content: null } : await render(note);
+---
+
+<Layout title={note.data.title}>
+  <NoteHeader title={note.data.title} updated={note.data.updated} />
+  {note.id === 'salesforce' && <SalesforceTimeline />}
+  <div class="note-content">
+    {renderedHtml ? <Fragment set:html={renderedHtml} /> : Content && <Content />}
+  </div>
+</Layout>

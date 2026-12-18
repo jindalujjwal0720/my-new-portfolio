@@ -1,0 +1,21 @@
+---
+import type { BlogPost } from '../lib/medium';
+
+interface Props {
+  blogs: BlogPost[];
+}
+
+const { blogs } = Astro.props;
+---
+
+<section aria-labelledby="blogs-heading">
+  <h2 id="blogs-heading">Blogs</h2>
+  <div class="blogs-list">
+    {blogs.map((blog) => (
+      <a class="blog-row" href={blog.url} target="_blank" rel="noopener noreferrer">
+        <span>{blog.title}</span>
+        <time datetime={blog.dateAttr}>{blog.displayDate}</time>
+      </a>
+    ))}
+  </div>
+</section>

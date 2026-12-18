@@ -1,0 +1,46 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import BioSection from '../components/BioSection.astro';
+import NotesList from '../components/NotesList.astro';
+import BlogsList from '../components/BlogsList.astro';
+import HeroVisual from '../components/HeroVisual.astro';
+import { getMediumBlogs } from '../lib/medium';
+import { site } from '../data/site';
+
+const notes = (await getCollection('notes', ({ data }) => !data.draft))
+  .sort((a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title))
+  .map((note) => ({
+    id: note.id,
+    title: note.data.title,
+  }));
+
+const hasNote = (id: string) => notes.some((n) => n.id === id);
+const blogs = await getMediumBlogs();
+---
+
+<Layout>
+  <div class="home-layout">
+    <div class="home-copy">
+      <h1 class="site-title">
+        <a href={site.links.linkedin} target="_blank" rel="noopener noreferrer" class="site-title-link">
+          <span class="site-title-at">@</span>{site.handle}
+        </a>
+      </h1>
+
+      <BioSection
+        salesforceHref={hasNote('salesforce') ? '/salesforce' : undefined}
+        aiHref={hasNote('ai') ? '/ai' : undefined}
+      />
+
+      <div class="writing-index">
+        <NotesList notes={notes} />
+        <BlogsList blogs={blogs} />
+      </div>
+
+      <HeroVisual variant="mobile" />
+    </div>
+
+    <HeroVisual variant="desktop" />
+  </div>
+</Layout>

@@ -1,0 +1,23 @@
+---
+interface NoteLink {
+  id: string;
+  title: string;
+}
+
+interface Props {
+  notes: NoteLink[];
+}
+
+const { notes } = Astro.props;
+---
+
+<section aria-labelledby="notes-heading">
+  <h2 id="notes-heading">Notes</h2>
+  <ul class="notes-list">
+    {notes.map((note) => (
+      <li>
+        <a href={`/${note.id}`}>{note.title}</a>
+      </li>
+    ))}
+  </ul>
+</section>

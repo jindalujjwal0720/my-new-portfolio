@@ -1,0 +1,55 @@
+---
+interface TimelineItem {
+  role: string;
+  meta: string;
+  note: string;
+  current?: boolean;
+}
+
+const steps: TimelineItem[] = [
+  {
+    role: 'MTS',
+    meta: 'Now',
+    note: 'Leading how AI agents become a normal, safe part of how Salesforce ships software.',
+    current: true,
+  },
+  {
+    role: 'AMTS',
+    meta: '1 yr 6 mos',
+    note: 'Built an MCP server and agentic framework on the side (10 teams in ~20 weeks), plus release platform backend and portal UX.',
+  },
+  {
+    role: 'Intern',
+    meta: '3 mos',
+    note: 'Built Drift Detection across environments and mapped out alerts, rollback, and automated remediation.',
+  },
+];
+---
+
+<section class="sf-timeline" aria-label="Salesforce timeline">
+  <div class="sf-brand">
+    <img
+      src="/images/salesforce.png"
+      alt="Salesforce"
+      class="sf-logo"
+      width="40"
+      height="28"
+    />
+    <span class="sf-brand-role">Release Platform</span>
+  </div>
+
+  <ol class="timeline-list">
+    {steps.map((step) => (
+      <li class:list={['timeline-item', { 'is-current': step.current }]}>
+        <span class="timeline-dot" aria-hidden="true" />
+        <div class="timeline-body">
+          <div class="timeline-head">
+            <span class="timeline-role">{step.role}</span>
+            <span class="timeline-meta">{step.meta}</span>
+          </div>
+          <p class="timeline-note">{step.note}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>

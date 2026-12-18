@@ -1,0 +1,98 @@
+---
+import { site } from '../data/site';
+
+interface Props {
+  salesforceHref?: string;
+  aiHref?: string;
+}
+
+const { salesforceHref, aiHref } = Astro.props;
+---
+
+<section class="bio-section" aria-label="Biography">
+  <div class="bio-toggle">
+    <span>Bio</span>
+    <div class="bio-toggle-options" aria-label="Bio length">
+      <button type="button" data-bio-btn="default" aria-controls="bio-content" aria-pressed="true">
+        Default
+      </button>
+      <button type="button" data-bio-btn="long" aria-controls="bio-content" aria-pressed="false">
+        Long
+      </button>
+    </div>
+  </div>
+
+  <div id="bio-content">
+    <div class="bio-panel" data-bio-panel="default">
+      <p class="content-paragraph">
+        I'm Ujjwal, an MTS at {salesforceHref ? <a href={salesforceHref}>Salesforce</a> : 'Salesforce'},
+        where I lead how AI agents become a normal, safe part of how we ship software. Before this
+        I interned there for 3 months, finished CS at{' '}
+        <a href="https://www.iitism.ac.in/" target="_blank" rel="noopener noreferrer">IIT (ISM) Dhanbad</a>,
+        joined as an AMTS, and got promoted after building an internal MCP server and agentic
+        framework adopted by 10 teams in about 20 weeks.
+      </p>
+      <p class="content-paragraph">
+        Outside of work, I'm building 0 to 1, {aiHref ? <a href={aiHref}>AI for India and the world</a> : 'AI for India and the world'}.
+        Find me on <a href={site.links.github} target="_blank" rel="noopener noreferrer">GitHub</a>,{' '}
+        <a href={site.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>, or{' '}
+        <a href={site.links.medium} target="_blank" rel="noopener noreferrer">Medium</a>.
+      </p>
+    </div>
+
+    <div class="bio-panel" data-bio-panel="long" hidden>
+      <p class="content-paragraph">
+        I started coding at 16. My first "AI" project was a tic-tac-toe game made entirely out of
+        if-else statements. For class 12, I built an encryption algorithm in C++. It wasn't going
+        to fool a cryptographer, but it got me hooked.
+      </p>
+      <p class="content-paragraph">
+        After IIT prep, I studied Computer Science at{' '}
+        <a href="https://www.iitism.ac.in/" target="_blank" rel="noopener noreferrer">IIT (ISM) Dhanbad</a>.
+        College is where building turned into a habit. I shipped small projects most weekends, broke
+        things in public, and fell in love with startups and making tools people actually use.
+      </p>
+      <p class="content-paragraph">
+        In May 2024 I interned at{' '}
+        <a href="https://www.salesforce.com/" target="_blank" rel="noopener noreferrer">Salesforce</a>{' '}
+        in Hyderabad, built Drift Detection across environments, and returned full-time as an AMTS
+        in June 2025 on the release platform that ships Salesforce. I owned designs end to end
+        across backend and portal UX, migrated monitoring to Terraform, handled customer-critical
+        RCAs, and built an MCP server plus an agentic framework on the side that 10 teams adopted in
+        roughly 20 weeks.
+      </p>
+      <p class="content-paragraph">
+        I moved up to MTS in December 2026 to lead how AI agents become a normal, safe part of how
+        we ship software. Outside of my day job, I'm building 0 to 1, AI for India and the world.
+        If you're building or investing in this space, email me at{' '}
+        <a href={site.links.email}>me@ujindal.in</a>.
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  function initBioToggle() {
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-bio-btn]');
+    const panels = document.querySelectorAll<HTMLElement>('[data-bio-panel]');
+    if (!buttons.length) return;
+
+    const setMode = (mode: string) => {
+      buttons.forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.bioBtn === mode));
+      });
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.bioPanel !== mode;
+      });
+    };
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.bioBtn;
+        if (mode) setMode(mode);
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', initBioToggle);
+</script>
