@@ -25,47 +25,55 @@ const { salesforceHref, aiHref } = Astro.props;
   <div id="bio-content">
     <div class="bio-panel" data-bio-panel="default">
       <p class="content-paragraph">
-        I'm an engineer and builder. I work at{' '}
-        {salesforceHref ? <a href={salesforceHref}>Salesforce</a> : 'Salesforce'}, helping teams ship
-        software safely with AI agents. I studied CS at{' '}
+        I'm Ujjwal, an engineer and builder at{' '}
+        {salesforceHref ? <a href={salesforceHref}>Salesforce</a> : 'Salesforce'}, where my job is
+        getting AI agents to help ship software without shipping surprises. On the side, I built an
+        internal MCP server and agentic framework that 10 teams picked up in about 20 weeks, which
+        is usually a good sign a problem is real. I studied CS at{' '}
         <a href="https://www.iitism.ac.in/" target="_blank" rel="noopener noreferrer">IIT (ISM) Dhanbad</a>{' '}
-        and I've been writing code since I was 16.
+        and have been writing code since 16.
       </p>
       <p class="content-paragraph">
         Outside of work, I'm building 0 to 1,{' '}
         {aiHref ? <a href={aiHref}>AI for India and the world</a> : 'AI for India and the world'}.
-        I like turning messy problems into simple tools people actually use. Find me on{' '}
-        <a href={site.links.github} target="_blank" rel="noopener noreferrer">GitHub</a>,{' '}
-        <a href={site.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>, or{' '}
-        <a href={site.links.medium} target="_blank" rel="noopener noreferrer">Medium</a>.
+        Mostly talking to users, writing code, and ignoring hype until something sticks. I write
+        about systems and agents on{' '}
+        <a href={site.links.medium} target="_blank" rel="noopener noreferrer">Medium</a>. Find me on{' '}
+        <a href={site.links.github} target="_blank" rel="noopener noreferrer">GitHub</a> and{' '}
+        <a href={site.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>, or
+        email <a href={site.links.email}>me@ujindal.in</a>.
       </p>
     </div>
 
     <div class="bio-panel" data-bio-panel="long" hidden>
       <p class="content-paragraph">
-        I started coding at 16. My first "AI" project was a tic-tac-toe game made entirely out of
-        if-else statements. For class 12, I built an encryption algorithm in C++. It wasn't going
-        to fool a cryptographer, but it got me hooked.
+        I started coding at 16 because I wanted to build an unbeatable tic-tac-toe game. I called it
+        AI, which was optimistic since it was really just a very confident pile of if-else
+        statements. For class 12, I wrote an encryption program in C++. No nation-state was ever
+        going to lose sleep over it, though it did teach me how files and simple ciphers fit
+        together.
       </p>
       <p class="content-paragraph">
-        After IIT prep, I studied Computer Science at{' '}
-        <a href="https://www.iitism.ac.in/" target="_blank" rel="noopener noreferrer">IIT (ISM) Dhanbad</a>.
-        College is where building turned into a habit. I shipped small projects most weekends, broke
-        things in public, and fell in love with startups and making tools people actually use.
+        After two years of IIT prep, I ended up at{' '}
+        <a href="https://www.iitism.ac.in/" target="_blank" rel="noopener noreferrer">IIT (ISM) Dhanbad</a>{' '}
+        studying CS. College gave me time to build whatever sounded fun, so most weekends I'd ship
+        some tiny idea online and move straight to the next one. Most of those projects quietly
+        retired, which is fine. They taught me how to finish things and got me hooked on startups.
       </p>
       <p class="content-paragraph">
-        In May 2024 I interned at{' '}
+        In summer 2024 I interned at{' '}
         <a href="https://www.salesforce.com/" target="_blank" rel="noopener noreferrer">Salesforce</a>{' '}
-        in Hyderabad, built Drift Detection across environments, and returned full-time as an AMTS
-        in June 2025 on the release platform that ships Salesforce. I owned designs end to end
-        across backend and portal UX, migrated monitoring to Terraform, handled customer-critical
-        RCAs, and built an MCP server plus an agentic framework on the side that 10 teams adopted in
-        roughly 20 weeks.
+        in Hyderabad, building drift detection so teams could tell which version of a service was
+        actually running versus what they hoped was running. I joined full time in Bengaluru in 2025
+        on the release platform. Next to the regular backend and portal work, I started an MCP
+        server and a lightweight agentic framework on the side. Around 10 teams adopted it over 20
+        weeks without anyone putting it on a slide deck. These days I focus on making AI agents a
+        normal, safe part of how engineers ship software.
       </p>
       <p class="content-paragraph">
-        I moved up to MTS in December 2026 to lead how AI agents become a normal, safe part of how
-        we ship software. Outside of my day job, I'm building 0 to 1, AI for India and the world.
-        If you're building or investing in this space, email me at{' '}
+        Outside of work, I'm exploring what to build from zero next, around AI for India and the
+        world. No grand pitch deck yet, just trying to find a problem worth the next decade. If
+        you're building something interesting or want to compare notes, email me at{' '}
         <a href={site.links.email}>me@ujindal.in</a>.
       </p>
     </div>
