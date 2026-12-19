@@ -25,16 +25,17 @@ const { salesforceHref, aiHref } = Astro.props;
   <div id="bio-content">
     <div class="bio-panel" data-bio-panel="default">
       <p class="content-paragraph">
-        I'm Ujjwal, an MTS at {salesforceHref ? <a href={salesforceHref}>Salesforce</a> : 'Salesforce'},
-        where I lead how AI agents become a normal, safe part of how we ship software. Before this
-        I interned there for 3 months, finished CS at{' '}
-        <a href="https://www.iitism.ac.in/" target="_blank" rel="noopener noreferrer">IIT (ISM) Dhanbad</a>,
-        joined as an AMTS, and got promoted after building an internal MCP server and agentic
-        framework adopted by 10 teams in about 20 weeks.
+        I'm an engineer and builder. I work at{' '}
+        {salesforceHref ? <a href={salesforceHref}>Salesforce</a> : 'Salesforce'}, helping teams ship
+        software safely with AI agents. I studied CS at{' '}
+        <a href="https://www.iitism.ac.in/" target="_blank" rel="noopener noreferrer">IIT (ISM) Dhanbad</a>{' '}
+        and I've been writing code since I was 16.
       </p>
       <p class="content-paragraph">
-        Outside of work, I'm building 0 to 1, {aiHref ? <a href={aiHref}>AI for India and the world</a> : 'AI for India and the world'}.
-        Find me on <a href={site.links.github} target="_blank" rel="noopener noreferrer">GitHub</a>,{' '}
+        Outside of work, I'm building 0 to 1,{' '}
+        {aiHref ? <a href={aiHref}>AI for India and the world</a> : 'AI for India and the world'}.
+        I like turning messy problems into simple tools people actually use. Find me on{' '}
+        <a href={site.links.github} target="_blank" rel="noopener noreferrer">GitHub</a>,{' '}
         <a href={site.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>, or{' '}
         <a href={site.links.medium} target="_blank" rel="noopener noreferrer">Medium</a>.
       </p>
